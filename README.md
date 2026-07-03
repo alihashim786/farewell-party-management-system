@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="social_preview_banner.png" alt="Farewell Party Management System Banner" width="100%">
   
   <br>
   <h1>🎉 Farewell Party Management System</h1>
@@ -104,6 +103,17 @@ The relational schema efficiently handles the interconnected entities required f
 
 ---
 
+## 📸 Screenshots
+
+Here are some glimpses of the project interface:
+
+<div align="center">
+  <img src="public/images.jfif" alt="Project Image 1" width="45%">
+  <img src="public/my.jpeg" alt="Project Image 2" width="45%">
+</div>
+
+---
+
 ## 👨‍💻 About the Developer
 
 <p align="center">
@@ -113,14 +123,10 @@ The relational schema efficiently handles the interconnected entities required f
 
 I am an Agentic AI Engineer specializing in multi-agent LLM systems, Generative AI, and RAG pipelines. I thrive on building scalable, production-ready applications that merge backend engineering with cutting-edge AI.
 
-<div align="center">
-  
-  [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alihashimraza)
-  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/alihashim786)
-  [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://takhleeqx-live.vercel.app/)
-  [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muhammadalihashim514@gmail.com)
-  
-</div>
+- **LinkedIn:** https://www.linkedin.com/in/alihashimraza
+- **GitHub:** https://github.com/alihashim786
+- **Portfolio:** https://takhleeqx-live.vercel.app/
+- **Email:** muhammadalihashim514@gmail.com
 
 ---
 
