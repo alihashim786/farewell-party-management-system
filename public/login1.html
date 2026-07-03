@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Farewell Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+            z-index: 99999;
+            display: none;
+        }
+
+        #closeButton {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .popup.show {
+            display: block;
+        }
+
+        /* Style for the emotional quote */
+        .quote {
+            font-style: italic;
+            color: white; /* Set the color to white */
+            margin-top: 10px;
+            text-align: center;
+        }
+
+
+
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var signupPopup = document.getElementById('signupPopup');
+            var invalidPopup = document.getElementById('invalidPopup');
+            var closeButton = document.getElementById('closeButton');
+
+            function showPopup(popup, message) {
+                popup.classList.add('show');
+                popup.querySelector('.popupMessage').textContent = message;
+                setTimeout(function () {
+                    popup.classList.remove('show');
+                }, 5000);
+            }
+
+            // Check if signup success or invalid_pass cookies exist
+            if (document.cookie.includes('signup_success=true')) {
+                showPopup(signupPopup, 'Signup successful!');
+                document.cookie = 'signup_success=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            } else if (document.cookie.includes('invalid_pass=true')) {
+                showPopup(invalidPopup, 'Invalid Email or Password!');
+                document.cookie = 'invalid_pass=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            }
+
+            // Close popup when close button is clicked
+            closeButton.addEventListener('click', function () {
+                signupPopup.classList.remove('show');
+                invalidPopup.classList.remove('show');
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div id="signupPopup" class="popup">
+        <div class="popupMessage"></div>
+        <button id="closeButton">X</button>
+    </div>
+
+    <div id="invalidPopup" class="popup">
+        <div class="popupMessage"></div>
+        <button id="closeButton">X</button>
+    </div>
+
+    <div class="bg1">
+        <div class="nav">
+            <!-- Move "about us" and "contact us" links to the top right -->
+            <ul class="el">
+                <li><a href="about.html" class="button">About Us</a></li>
+                <li><a href="cont.html" class="button">Contact Us</a></li>
+            </ul>
+            
+        </div>
+        <div class="form">
+            <!-- Enlarge "Farewell Party" text -->
+            <h1 class="logo1">Farewell Party</h1>
+            <!-- Add an emotional quote -->
+            <p class="quote"> <b>"Goodbyes are not forever, are not the end; it simply means I'll miss you until we meet again."</b></p>
+            <!-- Your login form content -->
+            <form action="/" method="POST">
+                <input type="text" name="email" placeholder="E-mail" class="input-box">
+                <br>
+                <input type="password" name="password" placeholder="Password" class="input-box">
+                <br>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <p class="pd">Don't have an account? <a href="/signup">Register Now</a></p>
+        </div>
+        <footer>
+            <div class="footer">
+                <h1 class="logo">Farewell Party</h1>
+                <a href="#" class="fa fa-facebook" id="si"></a>
+                <a href="#" class="fa fa-twitter" id="si"></a>
+                <a href="#" class="fa fa-google" id="si"></a>
+                <a href="#" class="fa fa-instagram" id="si"></a>
+                <p>copyright &copy; <a href="#">4A</a></p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>

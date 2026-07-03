@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Farewell Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            /* Allow items to wrap to the next row */
+            justify-content: space-between;
+            /* Distribute items evenly along the main axis */
+        }
+
+        .block {
+            font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+            background-color: rgb(194, 194, 194);
+            border: 1px solid black;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            width: calc(33.33% - 20px);
+            box-sizing: border-box;
+        }
+
+        .block h2 {
+            margin-top: 0;
+            color: black;
+        }
+
+        .block p {
+            color: #272727;
+        }
+
+        .block a {
+            color: #fff;
+            text-decoration: none;
+            background-color: #333;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+
+        .head1 {
+            font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+            text-align: center;
+            padding-bottom: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg1">
+        <div class="nav">
+            <h1 class="logo">Farewell</h1>
+            <ul class="el">
+                <li><a href="/homepage">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="cont.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="head1">
+            <h2 style="font-size: 40px; color: white;">Welcome to Farewell Management</h2>
+            <p style="font-size: 25px; color:#1b1b1b;">Discover the best farewell experiences!</p>
+        </div>
+        <div class="container">
+            <div class="block" id="editMenu"">
+                <h2>Edit Menu</h2>
+                <p>Edit and manage your menu items.</p>
+                <a href=" editmenu.html">Edit Menu</a>
+            </div>
+            <div class="block" id="becomePerformer">
+                <h2>Become a Performer</h2>
+                <p>Showcase your talent at our events.</p>
+                <a href="becomeperformer.html">Become a Performer</a>
+            </div>
+            <div class="block" id="setBudget">
+                <h2>Set Budget</h2>
+                <p>Manage event budgets (Admin only).</p>
+                <a href="setbudget.html">Set Budget</a>
+            </div>
+            <div class="block" id="viewUpdates">
+                <h2>View Updates</h2>
+                <p>See Updates about event</p>
+                <a href="viewUpdates.html">Set Budget</a>
+            </div>
+            <div class="block" id="makeInvitations">
+                <h2>Make Invitations</h2>
+                <p>Manage event Invitations</p>
+                <a href="makeInvitations.html">Make Invitations</a>
+            </div>
+            <div class="block" id="assignTasks">
+                <h2>Assign Tasks</h2>
+                <p>Assign Task for Event</p>
+                <a href="assignTaskshtml">Assign Tasks</a>
+            </div>
+        </div>
+
+
+        <footer>
+            <div class="footer">
+                <h1 class="logo">Farewell</h1>
+                <a href="#" class="fa fa-facebook" id="si"></a>
+                <a href="#" class="fa fa-twitter" id="si"></a>
+                <a href="#" class="fa fa-google" id="si"></a>
+                <a href="#" class="fa fa-instagram" id="si"></a>
+                <p>copyright &copy; <a href="#">4A</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Simulating userType variable from Node.js and MySQL
+        var userType = "admin"; // Example userType received from Node.js and MySQL
+
+        // Function to show or hide blocks based on userType
+        function showHideBlocks() {
+            // Get all block elements
+            var blocks = document.getElementsByClassName("block");
+
+            // Loop through each block
+            for (var i = 0; i < blocks.length; i++) {
+                // Hide all blocks initially
+                blocks[i].style.display = "none";
+            }
+
+            // Show appropriate blocks based on userType
+            if (userType === "admin") {
+                // Admin can see all blocks
+                for (var i = 0; i < blocks.length; i++) {
+                    blocks[i].style.display = "block";
+                }
+            } else {
+                // Others can see only Menu, Performer, and Updates blocks
+                document.getElementById("editMenu").style.display = "block";
+                document.getElementById("becomePerformer").style.display = "block";
+                document.getElementById("viewUpdates").style.display = "block";
+            }
+        }
+
+        // Call the function to initially show or hide blocks
+        showHideBlocks();
+    </script>
+
+
+</body>
+
+</html>

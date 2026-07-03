@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Assignment</title>
+    <!-- Add any additional CSS styles here -->
+    <style>
+        /* Add your custom CSS styles here */
+        body {
+            /* Add CSS styles for the Task Assignment page */
+
+            font-family: Arial, sans-serif;
+            background-image: url("D:/DATA BASE PROJECT/my.jpeg"); /* Replace 'path_to_your_image.jpg' with the path to your image */
+            background-size: cover; /* Cover the entire background */
+            /* background-position: center; Center the background image */
+            background-repeat: no-repeat; /* Do not repeat the background image */
+            margin: 0;
+            padding: 0;
+          
+        }
+
+        /* Add CSS styles for the "Go Back" button */
+        .go-back-btn {
+            float: right; /* Float the button to the right */
+            margin-top: 10px; /* Add margin to separate it from other elements */
+        }
+
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Task Assignment</h2>
+
+        <!-- Create Task Form -->
+        <form id="createTaskForm" style="display: none;">
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description">
+            </div>
+            <div class="form-group">
+                <label for="status">Status:</label>
+                <input type="text" id="status" name="status">
+            </div>
+            <!-- Modify the Manager ID field in the Create Task Form -->
+            <div class="form-group">
+                <label for="managerId">Manager:</label>
+                <select id="managerId" name="managerId">
+                    <option value="1">Manager 1</option>
+                    <option value="2">Manager 2</option>
+                    <option value="3">Manager 3</option>
+                    <option value="4">Manager 4</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+
+        <!-- Assign Task Form -->
+        <form id="assignTaskForm" style="display: none;">
+            <div class="form-group">
+                <label for="teamMemberId">Team Member ID:</label>
+                <input type="text" id="teamMemberId" name="teamMemberId">
+            </div>
+            <div class="form-group">
+                <label for="taskId">Task ID:</label>
+                <input type="text" id="taskId" name="taskId">
+            </div>
+            <div class="form-group">
+                <label for="managerIdAssign">Manager ID:</label>
+                <input type="text" id="managerIdAssign" name="managerIdAssign">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+
+        <!-- Check Progress Form -->
+        <form id="checkProgressForm" style="display: none;">
+            <div class="form-group">
+                <label for="taskIdCheck">Enter Task ID:</label>
+                <input type="text" id="taskIdCheck" name="taskIdCheck">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Submit">
+            </div>
+        </form>
+
+            <!-- Add a div to display the success message -->
+        <div id="successMessage" style="display: none;">
+            Task created successfully!
+        </div>
+
+        <!-- Buttons -->
+        <button id="createTaskBtn">Create Task</button>
+        <button id="assignTaskBtn">Assign Task</button>
+        <button id="checkProgressBtn">Check Progress</button>
+        <button id="goBackBtn" class="go-back-btn">Go Back</button>
+        
+    </div>
+
+
+
+
+    <!-- Include your JavaScript code here -->
+    <script>
+        // Get references to forms and buttons
+        const createTaskForm = document.getElementById('createTaskForm');
+        const assignTaskForm = document.getElementById('assignTaskForm');
+        const checkProgressForm = document.getElementById('checkProgressForm');
+        const createTaskBtn = document.getElementById('createTaskBtn');
+        const assignTaskBtn = document.getElementById('assignTaskBtn');
+        const checkProgressBtn = document.getElementById('checkProgressBtn');
+
+        // Show/hide forms based on button clicks
+        createTaskBtn.addEventListener('click', () => {
+            createTaskForm.style.display = 'block';
+            assignTaskForm.style.display = 'none';
+            checkProgressForm.style.display = 'none';
+        });
+
+        assignTaskBtn.addEventListener('click', () => {
+            createTaskForm.style.display = 'none';
+            assignTaskForm.style.display = 'block';
+            checkProgressForm.style.display = 'none';
+        });
+
+        checkProgressBtn.addEventListener('click', () => {
+            createTaskForm.style.display = 'none';
+            assignTaskForm.style.display = 'none';
+            checkProgressForm.style.display = 'block';
+        });
+
+        // Function to handle form submission
+        function handleSubmit(formId, endpoint) {
+            const form = document.getElementById(formId);
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = new FormData(form);
+                console.log('Form data:', formData); // Check form data before sending
+                fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Response:', data); // Handle response data as needed
+                    if (data.success) {
+                        // Task created successfully, display success message
+                        const successMessage = document.getElementById('successMessage');
+                        successMessage.style.display = 'block';
+                        // Provide an option to go back to the homepage
+                        const backButton = document.createElement('button');
+                        backButton.textContent = 'Go Back';
+                        backButton.addEventListener('click', () => {
+                            window.location.href = '/task'; // Take user back to homepage
+                        });
+                        successMessage.appendChild(backButton);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            });
+                        // Get reference to the Go Back button
+            const goBackBtn = document.getElementById('goBackBtn');
+
+            // Add click event listener to the Go Back button
+            goBackBtn.addEventListener('click', () => {
+                window.location.href = '/homepage'; // Take user back to homepage
+            });
+
+        }
+
+
+
+// Handle form submissions
+handleSubmit('createTaskForm', '/createTask');
+handleSubmit('assignTaskForm', '/assignTask');
+handleSubmit('checkProgressForm', '/checkProgress');
+
+    </script>
+</body>
+</html>

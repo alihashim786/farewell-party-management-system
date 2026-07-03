@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Farewell Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg1">
+        <div class="nav">
+            <ul class="el">
+                <li><a href="about.html" class="button">About Us</a></li>
+                <li><a href="cont.html" class="button">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="form">
+            <h2 class="sign">Sign <span>Up</span></h2>
+            <form action="/signup" method="POST"> <!-- Added form element with method and action attributes -->
+                <input type="text" name="name" placeholder="Name" class="input-box"> <!-- Added name attribute -->
+                <br>
+                <input type="text" name="username" placeholder="Username" class="input-box"> <!-- Added name attribute -->
+                <br>
+                <input type="text" name="email" placeholder="E-mail" class="input-box"> <!-- Added name attribute -->
+                <br>
+                <input type="text" name="contact" placeholder="Contact Number" class="input-box">
+                <br>
+                <input type="password" name="password" placeholder="Password" class="input-box">
+                <br>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" class="input-box">
+                <br>
+                <button type="submit" class="btn">Signup</button> <!-- Changed button type to submit -->
+            </form>
+            <p class="pd">Aready have an account? <a href="/">Login Here</a></p>
+        </div>
+        <footer>
+            <div class="footer">
+                <h1 class="logo">Farewell</h1>
+                <a href="#" class="fa fa-facebook" id="si"></a>
+                <a href="#" class="fa fa-twitter" id="si"></a>
+                <a href="#" class="fa fa-google" id="si"></a>
+                <a href="#" class="fa fa-instagram" id="si"></a>
+                <p>copyright &copy; <a href="#">4A</a></p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>
