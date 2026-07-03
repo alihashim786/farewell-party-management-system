@@ -103,16 +103,6 @@ The relational schema efficiently handles the interconnected entities required f
 
 ---
 
-## 📸 Screenshots
-
-Here are some glimpses of the project interface:
-
-<div align="center">
-  <img src="public/images.jfif" alt="Project Image 1" width="45%">
-  <img src="public/my.jpeg" alt="Project Image 2" width="45%">
-</div>
-
----
 
 ## 👨‍💻 About the Developer
 
